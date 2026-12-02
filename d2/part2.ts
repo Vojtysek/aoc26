@@ -5,6 +5,7 @@ const file = Bun.file(path);
   const program = await file.text();
   let distance = 6;
   let perfectOrder = "rvbgyo";
+  let prev = "r";
 
   const sorted = program.split("").reduce(
     (acc, l) => {
@@ -14,13 +15,12 @@ const file = Bun.file(path);
     {} as Record<string, number>,
   );
 
-  let prevX = "r";
   perfectOrder.split("").forEach((n) => {
-    if (prevX !== n) {
+    if (prev !== n) {
       distance += 5;
     }
     distance += ((sorted[n] ?? 0) - 1) * 6;
-    prevX = n;
+    prev = n;
   });
   console.log(distance);
 })();
